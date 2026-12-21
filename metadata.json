@@ -1,0 +1,6 @@
+{
+  "name": "HandWrite Studio",
+  "description": "集个性化手写字体训练、智能手写排版、纸张背景编辑、多格式字体与图像导出及云端协作于一体的现代手写创作平台。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
