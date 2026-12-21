@@ -49,6 +49,14 @@ npm run build
 - 如需接入真实远程账号登录与跨设备云端数据库，可在此仓库基础上接入 Firebase、Supabase 或自建后端服务。
 - 浏览器端导出网页字体时直接生成标准 WOFF 并附带 `@font-face` CSS 模板；如需原生 Brotli 压缩的 WOFF2，可使用本地字体工具进一步转换。
 
+## 自动发布与镜像部署
+
+仓库已内置 GitHub Actions 工作流：
+
+- **CI 检查**（`.github/workflows/ci.yml`）：推送或发起 PR 时自动执行类型检查、单元测试与构建。
+- **Releases 发布**（`.github/workflows/release.yml`）：推送 `v*` 标签（或在 Actions 中手动运行 **Release**）后，会自动构建并上传 `handwrite-studio-dist.zip` 到 GitHub Releases。
+- **Packages 容器镜像**（`.github/workflows/publish-package.yml`）：发布 Release 后（或手动运行 **Publish Package (GHCR)**），会自动构建 Docker 镜像并推送至 GitHub Packages (`ghcr.io`)。
+
 ## License
 
 MIT

@@ -1,0 +1,50 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag_name:
+        description: '发布标签（例如 v1.0.0）'
+        required: true
+        default: 'v1.0.0'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Type check & tests
+        run: |
+          npm run lint
+          npm test
+
+      - name: Build production bundle
+        run: npm run build
+
+      - name: Package dist archive
+        run: |
+          cd dist
+          zip -r ../handwrite-studio-dist.zip .
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ inputs.tag_name || github.ref_name }}
+          name: HandWrite Studio ${{ inputs.tag_name || github.ref_name }}
+          body_path: CHANGELOG.md
+          files: handwrite-studio-dist.zip
+          generate_release_notes: true
