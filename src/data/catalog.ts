@@ -1,9 +1,12 @@
 import type { FontCategory, HandwritingFont, PaperTemplateId } from '../types';
 import { getSeededCustomGlyphSubset } from '../engine/vectorGlyphs';
+import heroDeskImg from '../assets/images/hero_studio_desk_1797867796209.jpg';
+import vintagePaperImg from '../assets/images/paper_vintage_texture_1797867797405.jpg';
+import avatarUserImg from '../assets/images/avatar_creator_lin_1797867798131.jpg';
 
-export const ASSET_HERO_DESK = '/src/assets/images/hero_studio_desk_1797867796209.jpg';
-export const ASSET_VINTAGE_PAPER = '/src/assets/images/paper_vintage_texture_1797867797405.jpg';
-export const ASSET_AVATAR_USER = '/src/assets/images/avatar_creator_lin_1797867798131.jpg';
+export const ASSET_HERO_DESK = heroDeskImg;
+export const ASSET_VINTAGE_PAPER = vintagePaperImg;
+export const ASSET_AVATAR_USER = avatarUserImg;
 
 export const FONT_CATEGORIES: FontCategory[] = [
   '日常随笔',

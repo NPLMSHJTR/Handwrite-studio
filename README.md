@@ -24,6 +24,12 @@ HandWrite Studio 是一款轻量、现代的 Web 手写字体创作与排版工�
 - **核心引擎**：HTML5 Canvas 高清排版渲染、`opentype.js` 字体构建、`pako` WOFF 1.0 压缩、`jspdf` PDF 生成
 - **图标库**：`lucide-react`
 
+## 在线直接使用（GitHub Pages）
+
+仓库已内置 GitHub Pages 自动构建与发布工作流（`.github/workflows/pages.yml`），在 GitHub 仓库的 **Settings → Pages → Source** 中选择 **GitHub Actions** 后，即可直接通过浏览器在线访问：
+
+- https://nplmshjtr.github.io/Handwrite-studio/
+
 ## 本地开发
 
 ```bash
